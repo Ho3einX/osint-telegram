@@ -1,0 +1,50 @@
+name: TELEINT Discovery
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      github_pages:
+        description: "Result pages per GitHub query"
+        required: false
+        type: string
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Restore discovery database
+        uses: actions/cache@v6
+        with:
+          path: discovery.sqlite
+          key: teleint-discovery-${{ github.run_id }}
+          restore-keys: teleint-discovery-
+      - name: Install TELEINT
+        run: pip install .
+      - name: Run discovery
+        env:
+          TELEINT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEINT_GOOGLE_API_KEY: ${{ secrets.TELEINT_GOOGLE_API_KEY }}
+          TELEINT_GOOGLE_CX: ${{ secrets.TELEINT_GOOGLE_CX }}
+          TELEINT_SEARXNG_URL: ${{ secrets.TELEINT_SEARXNG_URL }}
+          TELEINT_DATABASE_URL: sqlite:///discovery.sqlite
+          PAGES: ${{ github.event.inputs.github_pages || '2' }}
+        run: |
+          teleint discovery run --github-pages "$PAGES" --per-page 50 --output discovery-report
+          cat discovery-report/discovery-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload discovery report
+        uses: actions/upload-artifact@v7
+        with:
+          name: teleint-discovery-${{ github.run_id }}
+          path: discovery-report/
+          retention-days: 14

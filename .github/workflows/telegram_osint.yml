@@ -1,0 +1,149 @@
+name: Telegram OSINT Investigation
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Public Telegram username, t.me link or numeric ID (phone numbers are refused)"
+        required: true
+        type: string
+      authorization:
+        description: "I confirm I am authorized to investigate this target and only public data will be collected"
+        required: true
+        type: boolean
+        default: false
+      modules:
+        description: "Comma separated modules, 'all', or empty for the default set"
+        required: false
+        type: string
+        default: ""
+      depth:
+        description: "Investigation depth"
+        required: true
+        type: choice
+        default: standard
+        options: [quick, standard, deep]
+      channels:
+        description: "Public channels to search for messages (comma separated)"
+        required: false
+        type: string
+        default: ""
+      keywords:
+        description: "Keywords for message and web search (comma separated)"
+        required: false
+        type: string
+        default: ""
+      funstat_sensitive:
+        description: "Opt in to FunStat group-membership and message endpoints (labelled Observed (FunStat))"
+        required: false
+        type: boolean
+        default: false
+      monitor:
+        description: "Enroll the target in profile monitoring (snapshots expire after the retention TTL)"
+        required: false
+        type: boolean
+        default: false
+      funstat_token:
+        description: "Optional per-run FunStat token (prefer the TELEINT_FUNSTAT_TOKEN secret; masked in logs)"
+        required: false
+        type: string
+        default: ""
+      google_api_key:
+        description: "Optional per-run Google CSE key (prefer the TELEINT_GOOGLE_API_KEY secret; masked)"
+        required: false
+        type: string
+        default: ""
+      google_cx:
+        description: "Optional per-run Google CSE engine ID (masked)"
+        required: false
+        type: string
+        default: ""
+      searxng_url:
+        description: "Optional SearXNG instance URL with format=json enabled (masked)"
+        required: false
+        type: string
+        default: ""
+      telegram_bot_token:
+        description: "Optional per-run Bot API token (masked)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teleint-investigation-${{ github.actor }}
+  cancel-in-progress: false
+
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Mask target and credential inputs
+        run: |
+          for key in target funstat_token google_api_key google_cx searxng_url telegram_bot_token; do
+            value="$(jq -r --arg k "$key" '.inputs[$k] // ""' "$GITHUB_EVENT_PATH")"
+            if [ -n "$value" ]; then
+              echo "::add-mask::$value"
+              name="TELEINT_INPUT_$(echo "$key" | tr '[:lower:]' '[:upper:]')"
+              {
+                echo "$name<<TELEINT_EOF_MARKER"
+                echo "$value"
+                echo "TELEINT_EOF_MARKER"
+              } >> "$GITHUB_ENV"
+            fi
+          done
+      - name: Require operator authorization
+        run: |
+          ack="$(jq -r '.inputs.authorization // "false"' "$GITHUB_EVENT_PATH")"
+          if [ "$ack" != "true" ]; then
+            echo "::error::Operator authorization acknowledgement is required. Re-run and tick 'authorization'."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install TELEINT
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[telethon]"
+      - name: Run investigation
+        env:
+          SECRET_FUNSTAT: ${{ secrets.TELEINT_FUNSTAT_TOKEN }}
+          SECRET_GOOGLE_KEY: ${{ secrets.TELEINT_GOOGLE_API_KEY }}
+          SECRET_GOOGLE_CX: ${{ secrets.TELEINT_GOOGLE_CX }}
+          SECRET_SEARXNG: ${{ secrets.TELEINT_SEARXNG_URL }}
+          SECRET_BOT: ${{ secrets.TELEINT_TELEGRAM_BOT_TOKEN }}
+          TELEINT_TELEGRAM_API_ID: ${{ secrets.TELEINT_TELEGRAM_API_ID }}
+          TELEINT_TELEGRAM_API_HASH: ${{ secrets.TELEINT_TELEGRAM_API_HASH }}
+          TELEINT_TELEGRAM_SESSION: ${{ secrets.TELEINT_TELEGRAM_SESSION }}
+          TELEINT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEINT_DATABASE_URL: sqlite:///teleint.sqlite
+          TELEINT_OUTPUT_DIR: report
+          TELEINT_RETENTION_DAYS: "3"
+        run: |
+          export TELEINT_FUNSTAT_TOKEN="${TELEINT_INPUT_FUNSTAT_TOKEN:-$SECRET_FUNSTAT}"
+          export TELEINT_GOOGLE_API_KEY="${TELEINT_INPUT_GOOGLE_API_KEY:-$SECRET_GOOGLE_KEY}"
+          export TELEINT_GOOGLE_CX="${TELEINT_INPUT_GOOGLE_CX:-$SECRET_GOOGLE_CX}"
+          export TELEINT_SEARXNG_URL="${TELEINT_INPUT_SEARXNG_URL:-$SECRET_SEARXNG}"
+          export TELEINT_TELEGRAM_BOT_TOKEN="${TELEINT_INPUT_TELEGRAM_BOT_TOKEN:-$SECRET_BOT}"
+          ev="$GITHUB_EVENT_PATH"
+          args=(investigate "$TELEINT_INPUT_TARGET" --authorized yes --operator "$GITHUB_ACTOR"
+                --depth "$(jq -r '.inputs.depth // "standard"' "$ev")"
+                --modules "$(jq -r '.inputs.modules // ""' "$ev")"
+                --channels "$(jq -r '.inputs.channels // ""' "$ev")"
+                --keywords "$(jq -r '.inputs.keywords // ""' "$ev")")
+          if [ "$(jq -r '.inputs.funstat_sensitive // "false"' "$ev")" = "true" ]; then args+=(--funstat-sensitive); fi
+          if [ "$(jq -r '.inputs.monitor // "false"' "$ev")" = "true" ]; then args+=(--monitor); fi
+          teleint --log-level INFO "${args[@]}"
+          teleint audit --limit 20 > report/audit-log.json
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: teleint-report-${{ github.run_id }}
+          path: report/
+          retention-days: 3
+          if-no-files-found: error
