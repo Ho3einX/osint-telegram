@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>TELEINT report: @teleint_demo_subject</title>
+<style>:root{--bg:#05070b;--panel:#0b0f17;--panel2:#0f1520;--line:#1a2433;--text:#e9eef5;--muted:#8a97a8;--blue:#2f81f7;--blue2:#58a6ff;--blue3:#0b3d91;--white:#ffffff;--warn:#9fb7d9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--blue2);text-decoration:none;word-break:break-all}a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(5,7,11,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand{font-weight:800;letter-spacing:.18em;color:var(--white)}.brand span{color:var(--blue)}
+.top .meta{color:var(--muted);font-size:12px}
+.top input{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:6px;min-width:240px}
+.banner{margin:16px 24px 0;padding:10px 14px;border:1px solid var(--blue3);background:#071530;color:#cfe0ff;border-radius:8px;font-size:13px}
+.banner.synthetic{border-color:#ffffff;background:#11161f;color:#fff;font-weight:700;letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:0}
+nav.side{position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow:auto;padding:16px 10px;border-right:1px solid var(--line)}
+nav.side a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;color:var(--muted);font-size:13px}
+nav.side a:hover,nav.side a.active{background:var(--panel2);color:var(--white);text-decoration:none}
+nav.side .n{color:var(--blue2);font-variant-numeric:tabular-nums}
+main{padding:8px 24px 64px;min-width:0}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden}
+section.card>h2{margin:0;padding:14px 18px;font-size:15px;font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+section.card>h2 .idx{color:var(--blue);font-variant-numeric:tabular-nums}
+.body{padding:16px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi .v{font-size:22px;font-weight:800;color:var(--white)}.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.chart{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.chart h3{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+svg text{fill:var(--muted);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;user-select:none;white-space:nowrap}
+tr:hover td{background:#0d131d}
+td.val{max-width:520px;word-break:break-word}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tools input,.tools select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 9px;border-radius:6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.st-Confirmed{background:#2f81f7;color:#fff;border-color:#2f81f7}
+.st-Observed{background:#0b3d91;color:#dbe8ff;border-color:#1f5fc7}
+.st-Probable{background:transparent;color:#58a6ff;border-color:#58a6ff}
+.st-Unverified{background:transparent;color:#c9d1d9;border-color:#59636e;border-style:dashed}
+.st-Unavailable{background:#161b22;color:#6e7681;border-color:#30363d}
+.conf{display:inline-flex;align-items:center;gap:6px;min-width:90px}
+.conf .bar{width:56px;height:6px;background:#1a2433;border-radius:4px;overflow:hidden}.conf .bar i{display:block;height:100%;background:linear-gradient(90deg,#0b3d91,#2f81f7,#fff)}
+.conf small{color:var(--muted);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel2)}
+details>summary{cursor:pointer;padding:9px 12px;color:var(--white);font-weight:600}
+details>div{padding:8px 12px 12px}
+pre{white-space:pre-wrap;word-break:break-word;background:#070a10;border:1px solid var(--line);border-radius:6px;padding:10px;color:#cdd6e2;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:6px 0;max-height:360px;overflow:auto}
+.muted{color:var(--muted)}.empty{color:var(--muted);font-style:italic;padding:6px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0}
+.gapbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gapbox h4{margin:0 0 6px;font-size:13px}
+.tl{position:relative;margin-left:8px;border-left:2px solid var(--blue3);padding-left:16px}
+.tl .ev{position:relative;margin:0 0 12px}.tl .ev:before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--bg)}
+.tl .ev .at{color:var(--blue2);font-size:12px;font-variant-numeric:tabular-nums}
+.profile{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.avatar{width:120px;height:120px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+footer{color:var(--muted);font-size:12px;padding:24px;border-top:1px solid var(--line)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{display:none}.gapbox{grid-template-columns:1fr}.profile{grid-template-columns:1fr}.top input{min-width:120px}}
+@media print{nav.side,header.top input{display:none}.layout{grid-template-columns:1fr}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">TELE<span>INT</span></div>
+  <div class="meta">@teleint_demo_subject | depth standard | 2026-12-03T09:00:00 UTC</div>
+  <input id="global" type="search" placeholder="Search the whole report" aria-label="Search report">
+</header>
+<div class="banner synthetic">SYNTHETIC DEMO DATA. Every name, ID, message and URL in this report is fictional and was generated to illustrate the dashboard. It describes no real person.</div>
+<div class="banner">Public data only. No phone-number lookups, leaked or breach data, private chats or access-control bypass. Cross-platform matches are never treated as proof of identity.</div>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"><noscript><p>This report needs JavaScript to render. All data is embedded in the file.</p></noscript></main>
+</div>
+<footer>Generated by TELEINT 0.1.0 at 2026-12-03T09:00:41+00:00. Offline single-file report: no external scripts, styles or fonts. Profile photos are linked from Telegram's CDN and only display when online.</footer>
+<script id="teleint-data" type="application/json">{"meta": {"tool": "TELEINT", "version": "0.1.0", "investigation_id": "00000000-demo-0000-0000-000000000000", "target": "teleint_demo_subject", "target_kind": "username", "depth": "standard", "modules": ["telegram_user", "username_intel", "public_groups", "public_messages", "profile_monitor", "digital_footprint"], "operator": "demo-operator", "started_at": "2026-12-03T09:00:00+00:00", "finished_at": "2026-12-03T09:00:41+00:00", "duration_seconds": 41.0, "generated_at": "2026-12-03T09:00:41+00:00", "synthetic": true, "scope_notice": "Public data only. No phone-number lookups, leaked or breach data, private chats or access-control bypass. Cross-platform matches are never treated as proof of identity.", "funstat_sensitive": true, "retention_days": 30}, "identity": {"username": "teleint_demo_subject", "id": 100000000001, "kind": "user", "display_name": "Demo Subject (fictional)", "bio": "Synthetic profile used to demonstrate TELEINT. Blog: https://blog.example.com/demo", "photo_url": null}, "findings": [{"category": "profile", "field": "public_entity_exists", "value": true, "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "aa895b39702f3bf5"}, {"category": "profile", "field": "username", "value": "teleint_demo_subject", "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "c020d7dc40d5ef9f"}, {"category": "profile", "field": "display_name", "value": "Demo Subject (fictional)", "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.996, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "c7f1228430e797c0"}, {"category": "profile", "field": "display_name", "value": "Demo Subject (fictional)", "source": "telegram_mtproto", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.996, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "998c571b8524f147"}, {"category": "profile", "field": "display_name", "value": "D. Subject (older name)", "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Observed (FunStat)", "fingerprint": "8021e7bf8b190719"}, {"category": "profile", "field": "numeric_id", "value": 100000000001, "source": "telegram_mtproto", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.985, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "0c13714c6f2c5da9"}, {"category": "profile", "field": "numeric_id", "value": 100000000001, "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Observed (FunStat)", "fingerprint": "0c13714c6f2c5da9"}, {"category": "profile", "field": "bio", "value": "Synthetic profile used to demonstrate TELEINT. Blog: https://blog.example.com/demo", "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "d977bbc93b54feff"}, {"category": "profile", "field": "entity_type", "value": "user", "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "d2651add39517ee2"}, {"category": "profile", "field": "profile_photo", "value": null, "source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:@teleint_demo_subject", "event_time": null, "absent": true, "association": null, "evidence": [], "notes": "No public profile photo", "status_label": "Confirmed", "fingerprint": "51bcf4cda378f4b2"}, {"category": "profile", "field": "visible_status", "value": "UserStatusRecently", "source": "telegram_mtproto", "url": "https://t.me/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.95, "status": "Confirmed", "qualifier": null, "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "59202d36fa6f4047"}, {"category": "group_channel", "field": "telegram_bot_api.availability", "value": null, "source": "telegram_bot_api", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.0, "status": "Unavailable", "qualifier": null, "module": "telegram_user", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": "Bot API token not configured (TELEINT_TELEGRAM_BOT_TOKEN)", "status_label": "Unavailable", "fingerprint": "aa6da0ed4aabccd1"}, {"category": "external_api", "field": "funstat.stats", "value": {"total_msg_count": 412, "msg_in_groups_count": 398, "total_groups": 7, "usernames_count": 2, "names_count": 3, "first_msg_date": "2023-04-02T10:00:00Z", "last_msg_date": "2026-11-18T19:42:00Z"}, "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Observed (FunStat)", "fingerprint": "2a80072d5c55d4e7"}, {"category": "external_api", "field": "funstat.reputation", "value": {"score": 0}, "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "telegram_user", "entity": "tg:100000000001", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Observed (FunStat)", "fingerprint": "442f7dc46913cb8f"}, {"category": "username", "field": "normalized", "value": "teleint_demo_subject", "source": "teleint", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.9, "status": "Confirmed", "qualifier": null, "module": "username_intel", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "1e0d3c248d111127"}, {"category": "username", "field": "variations", "value": ["teleintdemosubject", "teleint_demo_subject_official", "real_teleint_demo_subject"], "source": "teleint", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.9, "status": "Confirmed", "qualifier": null, "module": "username_intel", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "cba17cff25c8fa47"}, {"category": "username", "field": "past_holder", "value": {"id": 100000000777, "username": "teleint_demo_subject", "display_name": "Previous holder (fictional)"}, "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "username_intel", "entity": "tg:100000000777", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": "FunStat reports this account used the username in the past", "status_label": "Observed (FunStat)", "fingerprint": "0b2c37482e7161ea"}, {"category": "username", "field": "site_checks", "value": {"checked": 56, "found": 3, "inconclusive": 4, "manifest": "sherlock"}, "source": "site_manifest", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.55, "status": "Confirmed", "qualifier": null, "module": "username_intel", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "d684f66c054f3270"}, {"category": "related_account", "field": "cross_platform_username", "value": {"site": "GitHub", "username": "teleint_demo_subject", "http_status": 200}, "source": "site_manifest", "url": "https://github.example.com/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.55, "status": "Probable", "qualifier": null, "module": "username_intel", "entity": "github:teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [{"description": "Profile URL answered as existing (sherlock rule)", "source": "site_manifest", "url": "https://github.example.com/teleint_demo_subject", "observed_at": "2026-12-03T08:38:28.052304Z"}, {"description": "GitHub profile bio/blog contains the t.me link", "source": "github", "url": "https://github.example.com/teleint_demo_subject", "observed_at": "2026-12-03T08:38:28.052306Z"}], "notes": "GitHub profile links back to the target's t.me address", "status_label": "Probable", "fingerprint": "942050c15f604792"}, {"category": "related_account", "field": "cross_platform_username", "value": {"site": "Reddit", "username": "teleint_demo_subject", "http_status": 200}, "source": "site_manifest", "url": "https://reddit.example.com/user/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.248, "status": "Unverified", "qualifier": null, "module": "username_intel", "entity": "reddit:teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [{"description": "Profile URL answered as existing (sherlock rule)", "source": "site_manifest", "url": "https://reddit.example.com/user/teleint_demo_subject", "observed_at": "2026-12-03T08:38:28.052318Z"}], "notes": "Same username on another platform; ownership is not established", "status_label": "Unverified", "fingerprint": "9fd645ea07abde0d"}, {"category": "related_account", "field": "telegram_variation", "value": {"username": "teleint_demo_subject_official", "title": "Unrelated demo channel", "kind": "channel"}, "source": "telegram_web", "url": "https://t.me/teleint_demo_subject_official", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.276, "status": "Unverified", "qualifier": null, "module": "username_intel", "entity": "tg:@teleint_demo_subject_official", "event_time": null, "absent": false, "association": null, "evidence": [], "notes": "Similar username only; not evidence that the same person controls it", "status_label": "Unverified", "fingerprint": "5d1bfedbc48c5b03"}, {"category": "group_channel", "field": "chat", "value": {"title": "Demo Public Chat", "username": "teleint_demo_chat", "kind": "group", "members": 1520, "link": "https://t.me/teleint_demo_chat", "messages_count": 61, "is_admin": false}, "source": "funstat", "url": "https://t.me/teleint_demo_chat", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat", "module": "public_groups", "entity": "tg:-100000000042", "event_time": null, "absent": false, "association": "observed_membership", "evidence": [{"description": "Listed by FunStat /users/{id}/groups", "source": "funstat", "url": null, "observed_at": "2026-12-03T08:38:28.052336Z"}], "notes": "Membership reported by FunStat's index; not confirmed by Telegram", "status_label": "Observed (FunStat)", "fingerprint": "dee998374e2d893f"}, {"category": "group_channel", "field": "chat", "value": {"title": "Demo Announcements", "username": "teleint_demo_news", "kind": "channel", "subscribers": 8800, "description": "Run by the community. Contact @teleint_demo_subject"}, "source": "telegram_web", "url": "https://t.me/teleint_demo_news", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "public_groups", "entity": "tg:@teleint_demo_news", "event_time": null, "absent": false, "association": "public_association", "evidence": [], "notes": "Public description names the username; membership not implied", "status_label": "Confirmed", "fingerprint": "18c89e0b39c5a9b1"}, {"category": "group_channel", "field": "chat", "value": {"title": "Demo Directory Listing", "username": "teleint_demo_dir", "kind": "channel", "found_in": "https://directory.example.org/list"}, "source": "searxng", "url": "https://t.me/teleint_demo_dir", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.28, "status": "Unverified", "qualifier": null, "module": "public_groups", "entity": "tg:@teleint_demo_dir", "event_time": null, "absent": false, "association": "search_match", "evidence": [], "notes": "Co-occurs with the username in a search result; does not imply membership", "status_label": "Unverified", "fingerprint": "76fbfdb5487b96f2"}, {"category": "footprint", "field": "web_reference", "value": {"title": "Demo blog post mentioning @teleint_demo_subject", "domain": "blog.example.com", "score": 0.72, "engines": ["google_cse"], "snippet": "Follow @teleint_demo_subject on Telegram"}, "source": "google_cse", "url": "https://blog.example.com/demo", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.387, "status": "Unverified", "qualifier": null, "module": "digital_footprint", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Unverified", "fingerprint": "377939e27f728a28"}, {"category": "footprint", "field": "web_reference", "value": {"title": "Forum thread (fictional)", "domain": "forum.example.org", "score": 0.31, "engines": ["searxng:duckduckgo,brave"]}, "source": "searxng", "url": "https://forum.example.org/t/123", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.26, "status": "Unverified", "qualifier": null, "module": "digital_footprint", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Unverified", "fingerprint": "fd3748594cd5d62e"}, {"category": "footprint", "field": "github_account", "value": {"login": "teleint_demo_subject", "created_at": "2021-06-01T12:00:00Z", "blog": "https://t.me/teleint_demo_subject"}, "source": "github", "url": "https://github.example.com/teleint_demo_subject", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.75, "status": "Probable", "qualifier": null, "module": "digital_footprint", "entity": "github:teleint_demo_subject", "event_time": null, "absent": false, "association": null, "evidence": [{"description": "GitHub account with the same login", "source": "github", "url": null, "observed_at": "2026-12-03T08:38:28.052372Z"}, {"description": "Profile text links to the t.me address", "source": "github", "url": null, "observed_at": "2026-12-03T08:38:28.052374Z"}], "notes": null, "status_label": "Probable", "fingerprint": "73e029c8f9be1278"}, {"category": "profile_change", "field": "baseline", "value": {"display_name": "D. Subject (older name)", "username": "teleint_demo_subject"}, "source": "teleint_snapshot", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.85, "status": "Observed", "qualifier": "TELEINT snapshot", "module": "profile_monitor", "entity": null, "event_time": "2026-11-10T09:00:00Z", "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Observed (TELEINT snapshot)", "fingerprint": "35dba38880e62db3"}, {"category": "profile_change", "field": "changed.display_name", "value": {"field": "display_name", "before": "D. Subject (older name)", "after": "Demo Subject (fictional)"}, "source": "teleint_snapshot", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.85, "status": "Observed", "qualifier": "TELEINT snapshot", "module": "profile_monitor", "entity": null, "event_time": "2026-12-02T09:00:00Z", "absent": false, "association": null, "evidence": [], "notes": "Newly observed between two TELEINT snapshots", "status_label": "Observed (TELEINT snapshot)", "fingerprint": "15c846b8159d14e9"}, {"category": "profile_change", "field": "historical.username", "value": "teleint_demo_old", "source": "funstat", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.7, "status": "Observed", "qualifier": "FunStat history", "module": "profile_monitor", "entity": "tg:100000000001", "event_time": "2024-02-01T00:00:00Z", "absent": false, "association": null, "evidence": [], "notes": "Historical value reported by FunStat; not independently recoverable", "status_label": "Observed (FunStat history)", "fingerprint": "e11cf491a971ec9a"}, {"category": "message", "field": "post", "value": {"channel": "teleint_demo_news", "text": "Weekly digest from @teleint_demo_subject: #release notes at https://blog.example.com/demo", "date": "2026-11-20T09:00:00+00:00", "views": 1200, "media": [], "urls": ["https://blog.example.com/demo"], "hashtags": ["release"], "mentions": ["teleint_demo_subject"], "duplicate_of": null, "rank_score": 2.4}, "source": "telegram_web", "url": "https://t.me/teleint_demo_news/101", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "public_messages", "entity": "tg:@teleint_demo_news", "event_time": "2026-11-20T09:00:00Z", "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "e321a1e5c707a3c0"}, {"category": "message", "field": "post", "value": {"channel": "teleint_demo_news", "text": "Thanks @teleint_demo_subject for the #release write-up", "date": "2026-11-23T09:00:00+00:00", "views": 900, "media": [], "urls": [], "hashtags": ["release"], "mentions": ["teleint_demo_subject"], "duplicate_of": null, "rank_score": 1.8}, "source": "telegram_web", "url": "https://t.me/teleint_demo_news/102", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "public_messages", "entity": "tg:@teleint_demo_news", "event_time": "2026-11-23T09:00:00Z", "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "70c03e01672d73d9"}, {"category": "message", "field": "post", "value": {"channel": "teleint_demo_news", "text": "Thanks @teleint_demo_subject for the #release write-up!", "date": "2026-11-26T09:00:00+00:00", "views": 600, "media": [], "urls": [], "hashtags": ["release"], "mentions": ["teleint_demo_subject"], "duplicate_of": "teleint_demo_news/101", "rank_score": 1.2}, "source": "telegram_web", "url": "https://t.me/teleint_demo_news/103", "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.92, "status": "Confirmed", "qualifier": null, "module": "public_messages", "entity": "tg:@teleint_demo_news", "event_time": "2026-11-26T09:00:00Z", "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "f3fc66886bf0ecdf"}, {"category": "message", "field": "summary", "value": {"channels": ["teleint_demo_news"], "indexed": 60, "matched": 3, "returned": 3, "duplicates": 1, "terms": ["@teleint_demo_subject"], "top_hashtags": [["release", 3]]}, "source": "teleint", "url": null, "collected_at": "2026-12-03T09:00:05Z", "confidence": 0.9, "status": "Confirmed", "qualifier": null, "module": "public_messages", "entity": null, "event_time": null, "absent": false, "association": null, "evidence": [], "notes": null, "status_label": "Confirmed", "fingerprint": "e861ebfbd2d28d71"}], "entities": [{"id": "tg:100000000001", "keys": ["tg:100000000001", "tg:@teleint_demo_subject"], "platform": "tg", "is_target": true, "sources": ["funstat", "telegram_mtproto", "telegram_web"], "findings": 14, "statuses": ["Confirmed", "Observed"]}, {"id": "tg:@teleint_demo_news", "keys": ["tg:@teleint_demo_news"], "platform": "tg", "is_target": false, "sources": ["telegram_web"], "findings": 4, "statuses": ["Confirmed"]}, {"id": "github:teleint_demo_subject", "keys": ["github:teleint_demo_subject"], "platform": "github", "is_target": false, "sources": ["github", "site_manifest"], "findings": 2, "statuses": ["Probable"]}, {"id": "tg:100000000777", "keys": ["tg:100000000777"], "platform": "tg", "is_target": false, "sources": ["funstat"], "findings": 1, "statuses": ["Observed"]}, {"id": "reddit:teleint_demo_subject", "keys": ["reddit:teleint_demo_subject"], "platform": "reddit", "is_target": false, "sources": ["site_manifest"], "findings": 1, "statuses": ["Unverified"]}, {"id": "tg:@teleint_demo_subject_official", "keys": ["tg:@teleint_demo_subject_official"], "platform": "tg", "is_target": false, "sources": ["telegram_web"], "findings": 1, "statuses": ["Unverified"]}, {"id": "tg:-100000000042", "keys": ["tg:-100000000042"], "platform": "tg", "is_target": false, "sources": ["funstat"], "findings": 1, "statuses": ["Observed"]}, {"id": "tg:@teleint_demo_dir", "keys": ["tg:@teleint_demo_dir"], "platform": "tg", "is_target": false, "sources": ["searxng"], "findings": 1, "statuses": ["Unverified"]}], "correlations": [{"kind": "corroboration", "description": "display_name agrees across 2 independent sources", "field": "display_name", "category": "profile", "entity": "tg:100000000001", "value": "Demo Subject (fictional)", "sources": ["telegram_mtproto", "telegram_web"], "status": "Confirmed", "confidence": 0.996, "evidence": [{"source": "telegram_web", "url": "https://t.me/teleint_demo_subject", "status": "Confirmed"}, {"source": "telegram_mtproto", "url": "https://t.me/teleint_demo_subject", "status": "Confirmed"}]}, {"kind": "corroboration", "description": "numeric_id agrees across 2 independent sources", "field": "numeric_id", "category": "profile", "entity": "tg:100000000001", "value": 100000000001, "sources": ["funstat", "telegram_mtproto"], "status": "Confirmed", "confidence": 0.985, "evidence": [{"source": "telegram_mtproto", "url": "https://t.me/teleint_demo_subject", "status": "Confirmed"}, {"source": "funstat", "url": null, "status": "Observed (FunStat)"}]}, {"kind": "username_correlation", "description": "The username exists on 3 external platform profile(s). Shared usernames alone never establish common ownership.", "platforms": ["GitHub", "Reddit", "github:teleint_demo_subject"], "status": "Probable", "confidence": 0.75, "evidence": [{"source": "site_manifest", "url": "https://github.example.com/teleint_demo_subject", "status": "Probable", "detail": ["Profile URL answered as existing (sherlock rule)", "GitHub profile bio/blog contains the t.me link"]}, {"source": "site_manifest", "url": "https://reddit.example.com/user/teleint_demo_subject", "status": "Unverified", "detail": ["Profile URL answered as existing (sherlock rule)"]}, {"source": "github", "url": "https://github.example.com/teleint_demo_subject", "status": "Probable", "detail": ["GitHub account with the same login", "Profile text links to the t.me address"]}]}, {"kind": "url_correlation", "description": "Domain blog.example.com recurs in 2 places", "domain": "blog.example.com", "places": ["public_messages.post", "telegram_user.bio"], "status": "Observed", "confidence": 0.6, "evidence": []}], "contradictions": [{"field": "display_name", "values": [{"value": "Demo Subject (fictional)", "sources": ["telegram_mtproto", "telegram_web"], "status": "Confirmed", "collected_at": "2026-12-03T09:00:05+00:00"}, {"value": "D. Subject (older name)", "sources": ["funstat"], "status": "Observed", "collected_at": "2026-12-03T09:00:05+00:00"}], "note": "Sources disagree. Third-party datasets may hold an older value; the platform's own answer (Confirmed) reflects the current public state."}], "timeline": [{"at": "2021-06-01T12:00:00+00:00", "label": "GitHub account with the same login created", "category": "footprint", "source": "github", "status": "Probable", "url": "https://github.example.com/teleint_demo_subject", "kind": "github_created"}, {"at": "2023-04-02T10:00:00+00:00", "label": "First public-group message indexed by FunStat", "category": "external_api", "source": "funstat", "status": "Observed (FunStat)", "url": null, "kind": "first_msg_date"}, {"at": "2024-02-01T00:00:00+00:00", "label": "Historical username: teleint_demo_old", "category": "profile_change", "source": "funstat", "status": "Observed (FunStat history)", "url": null, "kind": "historical.username"}, {"at": "2026-11-10T09:00:00+00:00", "label": "First TELEINT snapshot recorded", "category": "profile_change", "source": "teleint_snapshot", "status": "Observed (TELEINT snapshot)", "url": null, "kind": "baseline"}, {"at": "2026-11-18T19:42:00+00:00", "label": "Latest public-group message indexed by FunStat", "category": "external_api", "source": "funstat", "status": "Observed (FunStat)", "url": null, "kind": "last_msg_date"}, {"at": "2026-11-20T09:00:00+00:00", "label": "Post in @teleint_demo_news: Weekly digest from @teleint_demo_subject: #release notes at https://blog.example", "category": "message", "source": "telegram_web", "status": "Confirmed", "url": "https://t.me/teleint_demo_news/101", "kind": "post"}, {"at": "2026-11-23T09:00:00+00:00", "label": "Post in @teleint_demo_news: Thanks @teleint_demo_subject for the #release write-up", "category": "message", "source": "telegram_web", "status": "Confirmed", "url": "https://t.me/teleint_demo_news/102", "kind": "post"}, {"at": "2026-11-26T09:00:00+00:00", "label": "Post in @teleint_demo_news: Thanks @teleint_demo_subject for the #release write-up!", "category": "message", "source": "telegram_web", "status": "Confirmed", "url": "https://t.me/teleint_demo_news/103", "kind": "post"}, {"at": "2026-12-02T09:00:00+00:00", "label": "display_name changed: D. Subject (older name) -\u003e Demo Subject (fictional)", "category": "profile_change", "source": "teleint_snapshot", "status": "Observed (TELEINT snapshot)", "url": null, "kind": "changed.display_name"}, {"at": "2026-12-03T09:00:00+00:00", "label": "Investigation started", "category": "system", "source": "teleint", "status": "Confirmed", "url": null, "kind": "investigation"}, {"at": "2026-12-03T09:00:41+00:00", "label": "Investigation finished", "category": "system", "source": "teleint", "status": "Confirmed", "url": null, "kind": "investigation"}], "gaps": {"unavailable": [{"field": "telegram_bot_api.availability", "source": "telegram_bot_api", "module": "telegram_user", "reason": "Bot API token not configured (TELEINT_TELEGRAM_BOT_TOKEN)"}], "does_not_exist": [{"field": "profile_photo", "source": "telegram_web", "module": "telegram_user", "url": "https://t.me/teleint_demo_subject", "note": "No public profile photo"}]}, "sources": [{"source": "telegram_web", "reliability": 0.92, "findings": 11, "urls": ["https://t.me/teleint_demo_news", "https://t.me/teleint_demo_news/101", "https://t.me/teleint_demo_news/102", "https://t.me/teleint_demo_news/103", "https://t.me/teleint_demo_subject", "https://t.me/teleint_demo_subject_official"], "statuses": {"Confirmed": 10, "Unverified": 1}, "reliability_band": "high", "known": true}, {"source": "funstat", "reliability": 0.7, "findings": 7, "urls": ["https://t.me/teleint_demo_chat"], "statuses": {"Observed": 7}, "reliability_band": "medium", "known": true}, {"source": "telegram_mtproto", "reliability": 0.95, "findings": 3, "urls": ["https://t.me/teleint_demo_subject"], "statuses": {"Confirmed": 3}, "reliability_band": "high", "known": true}, {"source": "teleint", "reliability": 0.9, "findings": 3, "urls": [], "statuses": {"Confirmed": 3}, "reliability_band": "high", "known": true}, {"source": "site_manifest", "reliability": 0.55, "findings": 3, "urls": ["https://github.example.com/teleint_demo_subject", "https://reddit.example.com/user/teleint_demo_subject"], "statuses": {"Confirmed": 1, "Probable": 1, "Unverified": 1}, "reliability_band": "low", "known": true}, {"source": "searxng", "reliability": 0.4, "findings": 2, "urls": ["https://forum.example.org/t/123", "https://t.me/teleint_demo_dir"], "statuses": {"Unverified": 2}, "reliability_band": "low", "known": true}, {"source": "teleint_snapshot", "reliability": 0.9, "findings": 2, "urls": [], "statuses": {"Observed": 2}, "reliability_band": "high", "known": true}, {"source": "telegram_bot_api", "reliability": 0.95, "findings": 1, "urls": [], "statuses": {"Unavailable": 1}, "reliability_band": "high", "known": true}, {"source": "google_cse", "reliability": 0.45, "findings": 1, "urls": ["https://blog.example.com/demo"], "statuses": {"Unverified": 1}, "reliability_band": "low", "known": true}, {"source": "github", "reliability": 0.85, "findings": 1, "urls": ["https://github.example.com/teleint_demo_subject"], "statuses": {"Probable": 1}, "reliability_band": "high", "known": true}], "status_counts": {"Confirmed": 17, "Observed": 9, "Unavailable": 1, "Probable": 2, "Unverified": 5}, "confidence_histogram": [0, 0, 4, 1, 0, 2, 0, 8, 2, 16], "modules": [{"module": "telegram_user", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 900.0, "findings": 14, "calls": 2}, {"module": "username_intel", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 1310.0, "findings": 7, "calls": 3}, {"module": "public_groups", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 1720.0, "findings": 3, "calls": 4}, {"module": "public_messages", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 2130.0, "findings": 4, "calls": 5}, {"module": "profile_monitor", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 2540.0, "findings": 3, "calls": 6}, {"module": "digital_footprint", "version": "1.0.0", "ok": true, "error": null, "skipped_reason": null, "duration_ms": 2950.0, "findings": 3, "calls": 7}], "calls": [{"source": "telegram_web", "operation": "entity_page", "ok": true, "status_code": 200, "duration_ms": 182.4, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "telegram_web", "operation": "channel_preview", "ok": true, "status_code": 200, "duration_ms": 240.1, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "funstat", "operation": "resolve_username", "ok": true, "status_code": 200, "duration_ms": 311.0, "cached": false, "error": null, "cost": 0.1, "at": "2026-12-03T09:00:00Z"}, {"source": "funstat", "operation": "stats_min", "ok": true, "status_code": 200, "duration_ms": 280.7, "cached": false, "error": null, "cost": 0.0, "at": "2026-12-03T09:00:00Z"}, {"source": "funstat", "operation": "user_groups", "ok": true, "status_code": 200, "duration_ms": 402.3, "cached": false, "error": null, "cost": 5.0, "at": "2026-12-03T09:00:00Z"}, {"source": "google_cse", "operation": "cse.list", "ok": true, "status_code": 200, "duration_ms": 350.2, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "searxng", "operation": "search", "ok": true, "status_code": 200, "duration_ms": 820.9, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "site_manifest", "operation": "manifest.sherlock", "ok": true, "status_code": 200, "duration_ms": 95.0, "cached": true, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "github", "operation": "users.get", "ok": true, "status_code": 200, "duration_ms": 120.5, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}, {"source": "telegram_bot_api", "operation": "getChat", "ok": false, "status_code": null, "duration_ms": 0.0, "cached": false, "error": null, "cost": null, "at": "2026-12-03T09:00:00Z"}], "health": [{"source": "telegram_web", "configured": true, "state": "healthy", "ok": 9, "failed": 0, "cached": 2}, {"source": "funstat", "configured": true, "state": "healthy", "ok": 6, "failed": 0, "cached": 0}, {"source": "google_cse", "configured": true, "state": "healthy", "ok": 5, "failed": 0, "cached": 0}, {"source": "searxng", "configured": true, "state": "healthy", "ok": 5, "failed": 0, "cached": 0}, {"source": "telegram_bot_api", "configured": false, "state": "idle", "ok": 0, "failed": 0, "cached": 0}], "funstat_usage": {"spent": 5.1, "balance": 94.9, "requests": 6}, "logs": [{"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "telegram_user", "message": "module finished (synthetic)"}, {"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "username_intel", "message": "module finished (synthetic)"}, {"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "public_groups", "message": "module finished (synthetic)"}, {"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "public_messages", "message": "module finished (synthetic)"}, {"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "profile_monitor", "message": "module finished (synthetic)"}, {"at": "2026-12-03T09:00:00+00:00", "level": "INFO", "module": "digital_footprint", "message": "module finished (synthetic)"}], "audit": [{"at": "2026-12-03T09:00:00+00:00", "actor": "demo-operator", "action": "investigation.start", "target": "teleint_demo_subject", "details": {"authorization_acknowledged": true, "synthetic": true}}], "resources": {"wall_seconds": 41.0, "http_calls": 48, "cached_calls": 6, "max_rss_mb": 88.2}}</script>
+<script>(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("teleint-data").textContent);
+  var F = D.findings || [];
+  var STATUSES = ["Confirmed", "Observed", "Probable", "Unverified", "Unavailable"];
+  var COLORS = { Confirmed: "#2f81f7", Observed: "#0b3d91", Probable: "#58a6ff", Unverified: "#8a97a8", Unavailable: "#30363d" };
+
+  function esc(v) {
+    if (v === null || v === undefined) return "";
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeUrl(u) {
+    if (!u || typeof u !== "string") return null;
+    return /^https?:\/\//i.test(u) ? u : null;
+  }
+  function link(u, label) {
+    var s = safeUrl(u);
+    return s ? '<a href="' + esc(s) + '" target="_blank" rel="noopener noreferrer">' + esc(label || s) + "</a>" : esc(label || u || "");
+  }
+  function pill(status, label) {
+    var base = (status || "").split(" ")[0];
+    return '<span class="pill st-' + esc(base) + '">' + esc(label || status) + "</span>";
+  }
+  function conf(c) {
+    var p = Math.round((c || 0) * 100);
+    return '<span class="conf"><span class="bar"><i style="width:' + p + '%"></i></span><small>' + p + "%</small></span>";
+  }
+  function fmtTime(t) {
+    if (!t) return "";
+    var d = new Date(t);
+    return isNaN(d) ? esc(t) : esc(d.toISOString().replace("T", " ").slice(0, 19) + " UTC");
+  }
+  function show(v) {
+    if (v === null || v === undefined) return '<span class="muted">none</span>';
+    if (typeof v === "object") {
+      if (Array.isArray(v) && v.every(function (x) { return typeof x !== "object"; })) {
+        return v.map(function (x) { return safeUrl(x) ? link(x) : esc(x); }).join(", ") || '<span class="muted">empty</span>';
+      }
+      return "<pre>" + esc(JSON.stringify(v, null, 2)) + "</pre>";
+    }
+    if (typeof v === "string" && safeUrl(v)) return link(v);
+    return esc(v);
+  }
+  function byCat(cat) { return F.filter(function (f) { return f.category === cat; }); }
+  function statusText(f) {
+    if (f.status === "Unavailable") return pill("Unavailable", "Unavailable");
+    return pill(f.status, f.status_label) + (f.absent ? ' <span class="pill st-Unavailable">does not exist</span>' : "");
+  }
+
+  var tableId = 0;
+  function table(rows, cols, opts) {
+    opts = opts || {};
+    if (!rows.length) return '<div class="empty">' + esc(opts.empty || "No data collected for this section.") + "</div>";
+    var id = "t" + (++tableId);
+    var head = cols.map(function (c, i) { return '<th data-i="' + i + '">' + esc(c.label) + "</th>"; }).join("");
+    var body = rows.map(function (r) {
+      return "<tr>" + cols.map(function (c) { return '<td class="' + (c.cls || "") + '">' + c.render(r) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    var tools = '<div class="tools"><input type="search" placeholder="Filter rows" data-filter="' + id + '">' +
+      '<select data-status="' + id + '"><option value="">All statuses</option>' +
+      STATUSES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select>" +
+      '<span class="muted">' + rows.length + " rows</span></div>";
+    return tools + '<div style="overflow:auto"><table id="' + id + '"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+  var findingCols = [
+    { label: "Field", render: function (f) { return "<b>" + esc(f.field) + "</b>" + (f.association ? '<br><span class="muted">' + esc(f.association.replace(/_/g, " ")) + "</span>" : ""); } },
+    { label: "Value", cls: "val", render: function (f) { return show(f.value) + (f.notes ? '<div class="muted">' + esc(f.notes) + "</div>" : ""); } },
+    { label: "Status", render: statusText },
+    { label: "Confidence", render: function (f) { return conf(f.confidence); } },
+    { label: "Source", render: function (f) { return esc(f.source) + (f.url ? "<br>" + link(f.url, "reference") : ""); } },
+    { label: "Collected", render: function (f) { return fmtTime(f.collected_at); } },
+    { label: "Evidence", render: function (f) {
+      if (!f.evidence || !f.evidence.length) return '<span class="muted">-</span>';
+      return "<details><summary>" + f.evidence.length + " item(s)</summary><div>" + f.evidence.map(function (e) {
+        return "<div>" + esc(e.description) + " <span class=\"muted\">(" + esc(e.source) + ")</span> " + (e.url ? link(e.url, "link") : "") + "</div>";
+      }).join("") + "</div></details>";
+    } }
+  ];
+
+  function donut(counts) {
+    var total = STATUSES.reduce(function (a, s) { return a + (counts[s] || 0); }, 0) || 1;
+    var r = 52, c = 2 * Math.PI * r, off = 0, arcs = "";
+    STATUSES.forEach(function (s) {
+      var v = counts[s] || 0; if (!v) return;
+      var len = c * v / total;
+      arcs += '<circle r="' + r + '" cx="70" cy="70" fill="none" stroke="' + COLORS[s] + '" stroke-width="18" stroke-dasharray="' + len + " " + (c - len) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 70 70)"><title>' + s + ": " + v + "</title></circle>";
+      off += len;
+    });
+    var legend = STATUSES.map(function (s) { return '<tspan x="160" dy="18">' + s + ": " + (counts[s] || 0) + "</tspan>"; }).join("");
+    return '<svg viewBox="0 0 300 140" width="100%" height="150" role="img" aria-label="Status distribution">' + arcs +
+      '<text x="70" y="75" text-anchor="middle" style="fill:#fff;font-size:18px;font-weight:700">' + (total === 1 && !F.length ? 0 : total) + "</text>" +
+      '<text x="160" y="22">' + legend + "</text></svg>";
+  }
+  function bars(items, color) {
+    if (!items.length) return '<div class="empty">No data</div>';
+    var max = Math.max.apply(null, items.map(function (x) { return x[1]; })) || 1;
+    var h = items.length * 22 + 6, out = "";
+    items.forEach(function (it, i) {
+      var w = Math.max(2, 170 * it[1] / max);
+      out += '<text x="0" y="' + (i * 22 + 15) + '">' + esc(String(it[0]).slice(0, 22)) + "</text>" +
+        '<rect x="120" y="' + (i * 22 + 4) + '" width="' + w + '" height="14" rx="3" fill="' + (color || "#2f81f7") + '"><title>' + esc(it[0]) + ": " + it[1] + "</title></rect>" +
+        '<text x="' + (126 + w) + '" y="' + (i * 22 + 15) + '">' + it[1] + "</text>";
+    });
+    return '<svg viewBox="0 0 330 ' + h + '" width="100%" height="' + h + '">' + out + "</svg>";
+  }
+  function histogram(bins) {
+    var max = Math.max.apply(null, bins.concat([1])), out = "";
+    bins.forEach(function (v, i) {
+      var h = 100 * v / max;
+      out += '<rect x="' + (i * 29 + 6) + '" y="' + (110 - h) + '" width="22" height="' + h + '" fill="#2f81f7" opacity="' + (0.35 + i * 0.065) + '"><title>' + (i * 10) + "-" + (i * 10 + 10) + "%: " + v + "</title></rect>" +
+        '<text x="' + (i * 29 + 17) + '" y="126" text-anchor="middle">' + i * 10 + "</text>";
+    });
+    return '<svg viewBox="0 0 300 132" width="100%" height="140">' + out + "</svg>";
+  }
+  function timelineChart(events) {
+    var pts = events.map(function (e) { return new Date(e.at).getTime(); }).filter(function (t) { return !isNaN(t); });
+    if (pts.length < 2) return '<div class="empty">Not enough dated events</div>';
+    var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts), span = (max - min) || 1, out = "";
+    events.forEach(function (e, i) {
+      var t = new Date(e.at).getTime(); if (isNaN(t)) return;
+      var x = 10 + 280 * (t - min) / span, y = 20 + (i % 5) * 16;
+      out += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + (COLORS[(e.status || "").split(" ")[0]] || "#58a6ff") + '"><title>' + esc(e.at + " " + e.label) + "</title></circle>";
+    });
+    return '<svg viewBox="0 0 300 120" width="100%" height="130"><line x1="10" y1="104" x2="290" y2="104" stroke="#1a2433"/>' + out +
+      '<text x="10" y="118">' + esc(new Date(min).toISOString().slice(0, 10)) + '</text><text x="290" y="118" text-anchor="end">' + esc(new Date(max).toISOString().slice(0, 10)) + "</text></svg>";
+  }
+
+  var M = D.meta || {}, I = D.identity || {};
+  var sections = [];
+  function add(id, title, count, html) { sections.push({ id: id, title: title, count: count, html: html }); }
+
+  var sourcesCount = {};
+  F.forEach(function (f) { sourcesCount[f.source] = (sourcesCount[f.source] || 0) + 1; });
+  var srcItems = Object.keys(sourcesCount).map(function (k) { return [k, sourcesCount[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
+  var catCount = {};
+  F.forEach(function (f) { catCount[f.category] = (catCount[f.category] || 0) + 1; });
+  var catItems = Object.keys(catCount).map(function (k) { return [k.replace(/_/g, " "), catCount[k]]; });
+  var okMods = (D.modules || []).filter(function (m) { return m.ok; }).length;
+  add("overview", "Investigation Overview", F.length,
+    '<div class="grid">' +
+    [["Target", (M.target_kind === "username" ? "@" : "") + (M.target || "")], ["Depth", M.depth], ["Findings", F.length],
+     ["Modules ok", okMods + " / " + (D.modules || []).length], ["Duration", (M.duration_seconds || 0) + " s"],
+     ["HTTP calls", (D.resources || {}).http_calls || 0], ["Correlations", (D.correlations || []).length],
+     ["Contradictions", (D.contradictions || []).length]].map(function (k) {
+      return '<div class="kpi"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + "</div></div>";
+    }).join("") + "</div>" +
+    '<div class="charts"><div class="chart"><h3>Verification status</h3>' + donut(D.status_counts || {}) + "</div>" +
+    '<div class="chart"><h3>Confidence distribution (%)</h3>' + histogram(D.confidence_histogram || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) + "</div>" +
+    '<div class="chart"><h3>Findings by source</h3>' + bars(srcItems) + "</div>" +
+    '<div class="chart"><h3>Findings by category</h3>' + bars(catItems, "#58a6ff") + "</div></div>" +
+    '<div class="legend">' + STATUSES.map(function (s) { return pill(s) + " " + esc({ Confirmed: "returned by Telegram itself", Observed: "third-party dataset or TELEINT snapshot", Probable: "multiple independent evidence, not confirmed", Unverified: "search or name match only", Unavailable: "source not queried or failed" }[s]); }).join("") + "</div>" +
+    "<details><summary>Run details</summary><div>" + show({ investigation_id: M.investigation_id, operator: M.operator, modules: M.modules, started_at: M.started_at, finished_at: M.finished_at, version: M.version, retention_days: M.retention_days, funstat_sensitive_opt_in: M.funstat_sensitive, resources: D.resources }) + "</div></details>");
+
+  var prof = byCat("profile");
+  var avatar = safeUrl(I.photo_url) ? '<img alt="public profile photo" src="' + esc(I.photo_url) + '" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'photo not available offline\'">' : "no public photo";
+  add("profile", "Telegram User Profile", prof.length,
+    '<div class="profile"><div class="avatar">' + avatar + "</div><div>" +
+    '<div class="grid">' + [["Display name", I.display_name], ["Username", I.username ? "@" + I.username : null], ["Numeric ID", I.id], ["Type", I.kind]].map(function (k) {
+      return '<div class="kpi"><div class="l">' + esc(k[0]) + '</div><div class="v" style="font-size:16px">' + (k[1] === null || k[1] === undefined ? '<span class="muted">not collected</span>' : esc(k[1])) + "</div></div>";
+    }).join("") + "</div>" + (I.bio ? "<pre>" + esc(I.bio) + "</pre>" : "") + "</div></div><br>" + table(prof, findingCols));
+
+  add("username", "Username Intelligence", byCat("username").length, table(byCat("username"), findingCols));
+  var groups = byCat("group_channel");
+  add("groups", "Public Groups and Channels", groups.length,
+    '<div class="legend"><span><b>is target</b>: the entity itself</span><span><b>observed membership</b>: FunStat index (opt-in), not confirmed</span><span><b>public association</b>: public description or record names the username</span><span><b>search match</b>: co-occurrence only, never membership</span></div>' + table(groups, findingCols));
+
+  var posts = byCat("message").filter(function (f) { return f.field === "post"; });
+  var msum = byCat("message").filter(function (f) { return f.field !== "post"; });
+  add("messages", "Public Message Discoveries", posts.length, table(msum, findingCols, { empty: "No message search was run." }) +
+    table(posts, [
+      { label: "Channel", render: function (f) { return "@" + esc(f.value.channel); } },
+      { label: "Post", cls: "val", render: function (f) { var v = f.value; return esc(v.text || "") + (v.hashtags && v.hashtags.length ? '<div class="muted">#' + v.hashtags.map(esc).join(" #") + "</div>" : "") + (v.mentions && v.mentions.length ? '<div class="muted">@' + v.mentions.map(esc).join(" @") + "</div>" : "") + (v.urls && v.urls.length ? "<div>" + v.urls.slice(0, 5).map(function (u) { return link(u); }).join("<br>") + "</div>" : "") + (v.duplicate_of ? '<div class="muted">duplicate of ' + esc(v.duplicate_of) + "</div>" : ""); } },
+      { label: "Date", render: function (f) { return fmtTime(f.value.date); } },
+      { label: "Views", render: function (f) { return esc(f.value.views); } },
+      { label: "Rank", render: function (f) { return esc(f.value.rank_score); } },
+      { label: "Status", render: statusText },
+      { label: "Link", render: function (f) { return link(f.url, "open"); } }
+    ], { empty: "No public posts matched." }));
+
+  var changes = byCat("profile_change");
+  add("changes", "Profile Change Timeline", changes.length,
+    '<p class="muted">Changes labelled <b>TELEINT snapshot</b> were observed directly between TELEINT\'s own snapshots. <b>FunStat history</b> entries are third-party historical records that TELEINT cannot independently recover.</p>' +
+    '<div class="chart"><h3>Event timeline</h3>' + timelineChart(D.timeline || []) + "</div><br>" +
+    '<div class="tl">' + (D.timeline || []).map(function (e) {
+      return '<div class="ev"><div class="at">' + fmtTime(e.at) + "</div>" + esc(e.label) + " " + pill(e.status) + ' <span class="muted">' + esc(e.source) + "</span> " + (e.url ? link(e.url, "ref") : "") + "</div>";
+    }).join("") + "</div>" + table(changes, findingCols));
+
+  add("footprint", "Public Digital Footprint", byCat("footprint").length, table(byCat("footprint"), findingCols));
+  add("external", "External API Results", byCat("external_api").length,
+    table(byCat("external_api"), findingCols) + "<h3>Source health</h3>" + table(D.health || [], [
+      { label: "Source", render: function (h) { return esc(h.source); } },
+      { label: "Configured", render: function (h) { return h.configured ? "yes" : '<span class="muted">no</span>'; } },
+      { label: "State", render: function (h) { return esc(h.state); } },
+      { label: "OK / failed / cached", render: function (h) { return esc((h.ok || 0) + " / " + (h.failed || 0) + " / " + (h.cached || 0)); } },
+      { label: "Last error", render: function (h) { return esc(h.last_error || ""); } }
+    ]) + "<h3>FunStat credits</h3>" + show(D.funstat_usage || {}) + "<details><summary>All requests (" + (D.calls || []).length + ")</summary><div>" + table(D.calls || [], [
+      { label: "Source", render: function (c) { return esc(c.source); } },
+      { label: "Operation", render: function (c) { return esc(c.operation); } },
+      { label: "Result", render: function (c) { return c.ok ? "ok" : "failed"; } },
+      { label: "HTTP", render: function (c) { return esc(c.status_code); } },
+      { label: "ms", render: function (c) { return esc(c.duration_ms); } },
+      { label: "Cached", render: function (c) { return c.cached ? "yes" : ""; } },
+      { label: "Cost", render: function (c) { return esc(c.cost); } },
+      { label: "Error", render: function (c) { return esc(c.error || ""); } }
+    ]) + "</div></details>");
+
+  add("related", "Related Public Accounts", byCat("related_account").length,
+    '<p class="muted">A shared username or display name is never treated as the same person. Matches stay <b>Unverified</b> unless independent evidence makes them <b>Probable</b>.</p>' + table(byCat("related_account"), findingCols));
+
+  var corr = D.correlations || [], contra = D.contradictions || [];
+  add("correlations", "Intelligence Correlations", corr.length + contra.length,
+    "<h3>Correlations</h3>" + (corr.length ? corr.map(function (c) {
+      return "<details><summary>" + pill(c.status) + " " + esc(c.description) + " " + conf(c.confidence) + "</summary><div>" + show(c) + "</div></details>";
+    }).join("") : '<div class="empty">No cross-source correlations.</div>') +
+    "<h3>Contradictions</h3>" + (contra.length ? contra.map(function (c) {
+      return "<details open><summary>" + esc(c.field) + ": " + c.values.length + " differing values</summary><div>" + show(c.values) + '<div class="muted">' + esc(c.note) + "</div></div></details>";
+    }).join("") : '<div class="empty">No contradictions between sources.</div>') +
+    "<h3>Resolved entities</h3>" + table(D.entities || [], [
+      { label: "Entity", render: function (e) { return esc(e.id) + (e.is_target ? " " + pill("Confirmed", "target") : ""); } },
+      { label: "Keys", render: function (e) { return esc(e.keys.join(", ")); } },
+      { label: "Sources", render: function (e) { return esc(e.sources.join(", ")); } },
+      { label: "Findings", render: function (e) { return esc(e.findings); } }
+    ]) + '<h3>Unavailable vs does not exist</h3><div class="gapbox"><div><h4>Unavailable (not collected)</h4>' +
+    table((D.gaps || {}).unavailable || [], [
+      { label: "Field", render: function (g) { return esc(g.field); } },
+      { label: "Source", render: function (g) { return esc(g.source); } },
+      { label: "Reason", render: function (g) { return esc(g.reason); } }
+    ], { empty: "Every configured source answered." }) + "</div><div><h4>Checked: does not exist</h4>" +
+    table((D.gaps || {}).does_not_exist || [], [
+      { label: "Field", render: function (g) { return esc(g.field); } },
+      { label: "Source", render: function (g) { return esc(g.source) + (g.url ? "<br>" + link(g.url, "ref") : ""); } },
+      { label: "Note", render: function (g) { return esc(g.note); } }
+    ], { empty: "No checked-and-absent values." }) + "</div></div>");
+
+  add("sources", "Source References", (D.sources || []).length, table(D.sources || [], [
+    { label: "Source", render: function (s) { return "<b>" + esc(s.source) + "</b>"; } },
+    { label: "Reliability", render: function (s) { return conf(s.reliability) + " " + esc(s.reliability_band); } },
+    { label: "Findings", render: function (s) { return esc(s.findings); } },
+    { label: "Statuses", render: function (s) { return Object.keys(s.statuses).map(function (k) { return pill(k, k + " " + s.statuses[k]); }).join(" "); } },
+    { label: "References", cls: "val", render: function (s) { return s.urls.length ? "<details><summary>" + s.urls.length + " URL(s)</summary><div>" + s.urls.map(function (u) { return "<div>" + link(u) + "</div>"; }).join("") + "</div></details>" : '<span class="muted">-</span>'; } }
+  ]));
+
+  add("logs", "Investigation Logs", (D.logs || []).length,
+    "<h3>Audit trail</h3>" + table(D.audit || [], [
+      { label: "Time", render: function (a) { return fmtTime(a.at); } },
+      { label: "Actor", render: function (a) { return esc(a.actor); } },
+      { label: "Action", render: function (a) { return esc(a.action); } },
+      { label: "Details", cls: "val", render: function (a) { return show(a.details); } }
+    ], { empty: "No audit entries in this report." }) + "<h3>Module results</h3>" + table(D.modules || [], [
+      { label: "Module", render: function (m) { return esc(m.module) + ' <span class="muted">v' + esc(m.version) + "</span>"; } },
+      { label: "Result", render: function (m) { return m.ok ? pill("Confirmed", "ok") : pill("Unavailable", m.skipped_reason ? "skipped" : "failed"); } },
+      { label: "Findings", render: function (m) { return esc(m.findings); } },
+      { label: "Requests", render: function (m) { return esc(m.calls); } },
+      { label: "ms", render: function (m) { return esc(m.duration_ms); } },
+      { label: "Detail", render: function (m) { return esc(m.error || m.skipped_reason || ""); } }
+    ]) + "<h3>Log</h3>" + table(D.logs || [], [
+      { label: "Time", render: function (l) { return fmtTime(l.at); } },
+      { label: "Level", render: function (l) { return esc(l.level); } },
+      { label: "Module", render: function (l) { return esc(l.module); } },
+      { label: "Message", cls: "val", render: function (l) { return esc(l.message); } }
+    ]));
+
+  var nav = document.getElementById("nav"), main = document.getElementById("main");
+  nav.innerHTML = sections.map(function (s, i) { return '<a href="#' + s.id + '"><span>' + (i + 1) + ". " + esc(s.title) + '</span><span class="n">' + s.count + "</span></a>"; }).join("");
+  main.innerHTML = sections.map(function (s, i) { return '<section class="card" id="' + s.id + '"><h2><span class="idx">' + String(i + 1).padStart(2, "0") + "</span>" + esc(s.title) + '</h2><div class="body">' + s.html + "</div></section>"; }).join("");
+
+  function applyFilter(id) {
+    var t = document.getElementById(id); if (!t) return;
+    var q = (document.querySelector('[data-filter="' + id + '"]').value || "").toLowerCase();
+    var st = document.querySelector('[data-status="' + id + '"]').value;
+    Array.prototype.forEach.call(t.tBodies[0].rows, function (r) {
+      var txt = r.textContent.toLowerCase();
+      r.style.display = (!q || txt.indexOf(q) >= 0) && (!st || txt.indexOf(st.toLowerCase()) >= 0) ? "" : "none";
+    });
+  }
+  document.addEventListener("input", function (e) {
+    var id = e.target.getAttribute("data-filter") || e.target.getAttribute("data-status");
+    if (id) applyFilter(id);
+    if (e.target.id === "global") {
+      var q = e.target.value.toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("section.card"), function (s) {
+        s.style.display = !q || s.textContent.toLowerCase().indexOf(q) >= 0 ? "" : "none";
+      });
+    }
+  });
+  document.addEventListener("change", function (e) { var id = e.target.getAttribute("data-status"); if (id) applyFilter(id); });
+  document.addEventListener("click", function (e) {
+    if (e.target.tagName !== "TH") return;
+    var th = e.target, t = th.closest("table"), i = +th.getAttribute("data-i"), asc = th.getAttribute("data-asc") !== "1";
+    th.setAttribute("data-asc", asc ? "1" : "0");
+    var rows = Array.prototype.slice.call(t.tBodies[0].rows);
+    rows.sort(function (a, b) {
+      var x = a.cells[i].textContent.trim(), y = b.cells[i].textContent.trim();
+      var nx = parseFloat(x), ny = parseFloat(y);
+      var r = !isNaN(nx) && !isNaN(ny) ? nx - ny : x.localeCompare(y);
+      return asc ? r : -r;
+    });
+    rows.forEach(function (r) { t.tBodies[0].appendChild(r); });
+  });
+})();
+</script>
+</body>
+</html>
