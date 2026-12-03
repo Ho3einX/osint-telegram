@@ -1,0 +1,84 @@
+github_queries:
+  - telegram osint
+  - telegram osint tool
+  - telegram username
+  - telegram user lookup
+  - telegram channel analytics
+  - telegram group search
+  - telegram search engine
+  - telegram channel scraper
+  - telegram public channels
+  - telegram metadata
+  - telegram crawler
+  - topic:telegram-osint
+  - topic:osint topic:telegram
+  - username enumeration
+  - username osint
+  - social media osint
+  - telethon osint
+  - tgstat
+  - telegram api openapi
+  - telegram analytics api
+web_queries:
+  - telegram osint api
+  - free telegram analytics api
+  - telegram channel statistics api documentation
+  - telegram user lookup api swagger
+  - telegram search engine api
+  - telegram channel directory api
+  - telegram osint github
+  - openapi telegram analytics
+seed_resources:
+  - key: api:funstat
+    name: FunStat API
+    kind: api
+    website: https://funstatbot.info/
+    documentation_url: https://funstatbot.info/swagger/index.html
+    spec_url: https://funstatbot.info/swagger/v1/swagger.json
+    api_base_url: https://funstatbot.info
+    integration_status: active
+  - key: api:telegram-bot-api
+    name: Telegram Bot API
+    kind: api
+    website: https://core.telegram.org/bots/api
+    documentation_url: https://core.telegram.org/bots/api
+    api_base_url: https://api.telegram.org
+    auth_type: token_in_path
+    integration_status: active
+  - key: api:google-cse
+    name: Google Custom Search JSON API
+    kind: api
+    documentation_url: https://developers.google.com/custom-search/v1/overview
+    api_base_url: https://customsearch.googleapis.com/customsearch/v1
+    auth_type: api_key_query
+    free_tier: 100 queries/day; closed to new customers; discontinued 2027-01-01
+    integration_status: active
+  - key: api:searxng
+    name: SearXNG JSON API
+    kind: api
+    documentation_url: https://docs.searxng.org/dev/search_api.html
+    auth_type: none
+    free_tier: self-hosted
+    integration_status: active
+  - key: repo:sherlock-project/sherlock
+    name: sherlock-project/sherlock
+    kind: repository
+    repository_url: https://github.com/sherlock-project/sherlock
+    integration_status: active
+  - key: repo:WebBreacher/WhatsMyName
+    name: WebBreacher/WhatsMyName
+    kind: repository
+    repository_url: https://github.com/WebBreacher/WhatsMyName
+    integration_status: active
+blocked_terms:
+  - phone
+  - leak
+  - breach
+  - password
+  - dox
+  - deanon
+  - geolocat
+  - nearby
+  - spy
+  - stalk
+  - credential
